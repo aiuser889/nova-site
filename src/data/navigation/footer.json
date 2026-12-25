@@ -1,12 +1,12 @@
 {
   "about": "Digital solutions specialists. We create modern websites and applications.",
   "contactTitle": "Contact",
-  "copyrightText": "All rights reserved.",
+  "copyrightText": "© 2026 AI Act Advisory · normaaigov.com · All rights reserved.",
   "attribution": {
-    "label": "Design and development by WebScale",
-    "href": "https://webscale.pl",
+    "label": "AI Act Advisory · normaaigov.com",
+    "href": "#",
     "prefix": "Built by:",
-    "linkLabel": "WebScale"
+    "linkLabel": "AI Act Advisory"
   },
   "aria": {
     "quickNav": "Quick links and documents",
@@ -25,30 +25,126 @@
     {
       "title": "Quick Links",
       "links": [
-        { "label": "About", "href": "/about/" },
-        { "label": "Services", "href": "/services/" },
-        { "label": "Pricing", "href": "/pricing/" },
-        { "label": "Blog", "href": "/blog/" }
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Services",
+          "href": "/services/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Blog",
+          "href": "/blog/"
+        },
+        {
+          "label": "info@normaaigov.com",
+          "href": "mailto:info@normaaigov.com"
+        },
+        {
+          "label": "contact@normaaigov.com",
+          "href": "mailto:contact@normaaigov.com"
+        },
+        {
+          "label": "support@normaaigov.com",
+          "href": "mailto:support@normaaigov.com"
+        },
+        {
+          "label": "billing@normaaigov.com",
+          "href": "mailto:billing@normaaigov.com"
+        }
       ]
     },
     {
       "title": "Important Links",
       "links": [
-        { "label": "Privacy Policy", "href": "/privacy-policy/" },
-        { "label": "Terms of Service", "href": "/terms/" },
-        { "label": "Cookies", "href": "/cookies/" }
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "info@normaaigov.com",
+          "href": "mailto:info@normaaigov.com"
+        },
+        {
+          "label": "contact@normaaigov.com",
+          "href": "mailto:contact@normaaigov.com"
+        },
+        {
+          "label": "support@normaaigov.com",
+          "href": "mailto:support@normaaigov.com"
+        },
+        {
+          "label": "billing@normaaigov.com",
+          "href": "mailto:billing@normaaigov.com"
+        }
       ]
     }
   ],
   "newsletter": {
-      "title": "Newsletter",
-      "description": "Subscribe to get promotions and news updates.",
-      "placeholder": "Your email address",
-      "consent": "I agree to the terms and privacy policy."
+    "title": "Newsletter",
+    "description": "Subscribe to get promotions and news updates.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the terms and privacy policy."
   },
   "legal": [
-    { "label": "Privacy Policy", "href": "/privacy-policy/" },
-    { "label": "Terms of Service", "href": "/terms/" },
-    { "label": "Cookies", "href": "/cookies/" }
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/terms/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    },
+    {
+      "label": "info@normaaigov.com",
+      "href": "mailto:info@normaaigov.com"
+    },
+    {
+      "label": "contact@normaaigov.com",
+      "href": "mailto:contact@normaaigov.com"
+    },
+    {
+      "label": "support@normaaigov.com",
+      "href": "mailto:support@normaaigov.com"
+    },
+    {
+      "label": "billing@normaaigov.com",
+      "href": "mailto:billing@normaaigov.com"
+    }
+  ],
+  "emails": [
+    {
+      "label": "info@normaaigov.com",
+      "href": "mailto:info@normaaigov.com"
+    },
+    {
+      "label": "contact@normaaigov.com",
+      "href": "mailto:contact@normaaigov.com"
+    },
+    {
+      "label": "support@normaaigov.com",
+      "href": "mailto:support@normaaigov.com"
+    },
+    {
+      "label": "billing@normaaigov.com",
+      "href": "mailto:billing@normaaigov.com"
+    }
   ]
 }

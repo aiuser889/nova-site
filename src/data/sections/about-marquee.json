@@ -12,7 +12,54 @@
     "src": "/assets/placeholders/image-portrait.svg",
     "alt": "Zdjęcie zespołu"
   },
-  "clients": ["Budownictwo", "Architektura", "Energetyka", "IT", "Medycyna", "Edukacja", "Rolnictwo", "Transport", "Logistyka", "Finanse", "Prawo", "Marketing", "Turystyka", "Gastronomia", "Moda", "Sport", "Kultura", "Przemysł"],
-  "labels": ["Wycena", "Projekt", "Realizacja", "Opieka", "Serwis", "Gwarancja", "Rozwój", "Szkolenia"],
-  "moreClients": ["Stal", "Beton", "Drewno", "Szkło", "Aluminium", "Tworzywa", "Ceramika", "Kamień", "Cegła", "Tynk", "Farby", "Izolacje", "Kable", "Rury", "Płyty", "Profile", "Wkręty", "Uszczelki"]
+  "clients": [
+    "Budownictwo",
+    "Architektura",
+    "Energetyka",
+    "IT",
+    "Medycyna",
+    "Edukacja",
+    "Rolnictwo",
+    "Transport",
+    "Logistyka",
+    "Finanse",
+    "Prawo",
+    "Marketing",
+    "Turystyka",
+    "Gastronomia",
+    "Moda",
+    "Sport",
+    "Kultura",
+    "Przemysł"
+  ],
+  "labels": [
+    "Wycena",
+    "Projekt",
+    "Realizacja",
+    "Opieka",
+    "Serwis",
+    "Gwarancja",
+    "Rozwój",
+    "Szkolenia"
+  ],
+  "moreClients": [
+    "Stal",
+    "Beton",
+    "Drewno",
+    "Szkło",
+    "Aluminium",
+    "Tworzywa",
+    "Ceramika",
+    "Kamień",
+    "Cegła",
+    "Tynk",
+    "Farby",
+    "Izolacje",
+    "Kable",
+    "Rury",
+    "Płyty",
+    "Profile",
+    "Wkręty",
+    "Uszczelki"
+  ]
 }

@@ -375,5 +375,141 @@ const mainPaddingStyle = fullBleedTop
 		// Custom code from client at page end (chat widgets, scripts loaded at end).
 		customBodyEnd && <Fragment set:html={customBodyEnd} />
 	}
+<!-- AI-ACT-EXTRA-SECTIONS -->
+<!-- AI-CONSOLIDATED -->
+<script is:inline>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    // 1) Fix all buttons with href="#"
+    document.querySelectorAll('a').forEach(function(a){
+      var t = (a.textContent || '').trim();
+      if (a.getAttribute('href') !== '#') return;
+      if (t === 'Methodology') a.setAttribute('href', '/how-it-works.html');
+      else if (t === 'Services') a.setAttribute('href', '#services');
+      else if (t === 'Case Profiles') a.setAttribute('href', '#profiles');
+      else if (t === 'FAQ') a.setAttribute('href', '#faq');
+      else if (t === 'Start Free Check' || t === 'Start a project') a.setAttribute('href', '/free-check.html');
+      else if (t === 'View Pricing' || t === 'Explore our services') a.setAttribute('href', '#services');
+      else if (t === 'See our methodology') a.setAttribute('href', '/how-it-works.html');
+      else if (t === 'See anonymized profiles') a.setAttribute('href', '#profiles');
+      else if (t === 'Contact' || t === "Let's talk") a.setAttribute('href', '/contact.html');
+    });
+
+    // 2) Hide WebScale demo elements
+    document.querySelectorAll('a[href*="webscale.pl"], a[href*="template-t001-nova"], a[href*="github.com/Wiktorkulas51"]').forEach(function(a){ a.style.display = 'none'; });
+    document.querySelectorAll('div,section,header,aside').forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if (t && t.length < 260 && (t.indexOf('This template was designed') >= 0 || t.indexOf('Download template') >= 0 || t.indexOf('Request customization') >= 0)) el.style.display = 'none';
+    });
+
+    // 3) Remove old duplicate elements if any
+    ['ai-act-newsletter', 'ai-act-legal-footer', 'ai-what-you-receive', 'ai-end-contact', 'ai-about-contact', 'ai-pay-buttons'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.remove();
+    });
+
+    var footer = document.querySelector('footer');
+    if (!footer) return;
+
+    // 4) About + Why + Contact section
+    var secAbout = document.createElement('section');
+    secAbout.id = 'ai-about-contact';
+    secAbout.style.cssText = 'background:#0A192F;color:#E6EAF2;padding:64px 24px;border-top:1px solid rgba(201,169,97,.25);';
+    secAbout.innerHTML = '<div style="max-width:1100px;margin:0 auto;display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));"><div><h2 style="color:#fff;font-size:32px;margin:0 0 12px;">About AI Act Advisory</h2><p style="color:#C7D0E0;line-height:1.8;margin:0 0 12px;">Independent EU AI Act compliance advisory for European SMEs. We combine a human analyst with AI-assisted inventory to deliver practical, audit-ready compliance — not generic checklists.</p><p style="color:#C7D0E0;line-height:1.8;margin:0;">Fixed-fee Gap Assessment €3,000 (delivered in 1–3 business days). Implementation from €12,000. Retainer €1,500–€3,000/month. NDA available before detailed review.</p></div><div><h3 style="color:#C9A961;font-size:20px;margin:0 0 12px;">Why teams choose us</h3><ul style="color:#C7D0E0;line-height:2;margin:0;padding-left:20px;"><li>Human + AI review on every check</li><li>Fixed fee, 1–3 days delivery</li><li>Article 50 transparency &amp; Annex III readiness</li><li>ISO 42001-aligned methodology</li><li>NDA before any detailed review</li></ul></div><div><h3 style="color:#C9A961;font-size:20px;margin:0 0 12px;">Contact</h3><p style="color:#C7D0E0;line-height:2;margin:0;"><a style="color:#C9A961;" href="mailto:info@normaaigov.com">info@normaaigov.com</a><br><a style="color:#C9A961;" href="mailto:contact@normaaigov.com">contact@normaaigov.com</a><br><a style="color:#C9A961;" href="mailto:support@normaaigov.com">support@normaaigov.com</a><br><a style="color:#C9A961;" href="mailto:billing@normaaigov.com">billing@normaaigov.com</a></p></div></div>';
+    footer.parentNode.insertBefore(secAbout, footer);
+
+    // 5) "What you receive" table
+    var hs = Array.from(document.querySelectorAll('h1,h2,h3'));
+    var pricingH = hs.find(function(x){ return (x.textContent||'').trim() === 'Plans & Pricing'; });
+    if (pricingH) {
+      var secTable = document.createElement('section');
+      secTable.id = 'ai-what-you-receive';
+      secTable.style.cssText = 'background:#0A192F;color:#E6EAF2;padding:64px 24px;border-top:1px solid rgba(201,169,97,.25);';
+      secTable.innerHTML = '<div style="max-width:1100px;margin:0 auto;"><h2 style="color:#fff;font-size:32px;text-align:center;margin:0 0 32px;">What you receive</h2><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="padding:12px;border:1px solid rgba(201,169,97,.35);background:#0D1F3C;color:#C9A961;text-align:left;">Gap Assessment · €3,000</th><th style="padding:12px;border:1px solid rgba(201,169,97,.35);background:#0D1F3C;color:#C9A961;text-align:left;">Implementation · from €12,000</th><th style="padding:12px;border:1px solid rgba(201,169,97,.35);background:#0D1F3C;color:#C9A961;text-align:left;">Retainer · €1,500–€3,000/mo</th></tr></thead><tbody><tr><td style="padding:12px;border:1px solid rgba(201,169,97,.25);vertical-align:top;color:#C7D0E0;">AI system inventory<br>Risk classification (Annex III)<br>Gap report<br>Remediation roadmap<br>Executive briefing<br><strong style="color:#C9A961;">Delivered in 1–3 business days</strong></td><td style="padding:12px;border:1px solid rgba(201,169,97,.25);vertical-align:top;color:#C7D0E0;">Policies &amp; procedures<br>Risk management system<br>Technical documentation<br>Vendor AI clauses<br>Internal ownership model</td><td style="padding:12px;border:1px solid rgba(201,169,97,.25);vertical-align:top;color:#C7D0E0;">Quarterly monitoring<br>Regulatory updates<br>Evidence reviews<br>Board-ready reports<br>Incident support</td></tr></tbody></table></div>';
+      var p = pricingH.closest('section');
+      if (p && p.parentNode) p.parentNode.insertBefore(secTable, p.nextSibling);
+    }
+
+    // 6) "Get in touch" contact form
+    var secForm = document.createElement('section');
+    secForm.id = 'ai-end-contact';
+    secForm.style.cssText = 'background:#0D1F3C;color:#E6EAF2;padding:64px 24px;border-top:1px solid rgba(201,169,97,.3);';
+    secForm.innerHTML = '<div style="max-width:760px;margin:0 auto;"><h2 style="color:#fff;font-size:32px;text-align:center;margin:0 0 8px;">Get in touch</h2><p style="color:#A8B4C9;text-align:center;margin:0 0 28px;font-size:15px;">Tell us about your AI systems and we’ll respond within one business day. NDA available before any detailed review.</p><form id="ai-contact-form" style="display:grid;gap:14px;"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;"><input type="text" name="name" placeholder="Your name" style="padding:14px 16px;border-radius:12px;border:1px solid rgba(201,169,97,.35);background:#0A192F;color:#E6EAF2;font-size:14px;"><input type="text" name="company" placeholder="Company (optional)" style="padding:14px 16px;border-radius:12px;border:1px solid rgba(201,169,97,.35);background:#0A192F;color:#E6EAF2;font-size:14px;"></div><input type="email" name="email" required placeholder="you@company.com" style="padding:14px 16px;border-radius:12px;border:1px solid rgba(201,169,97,.35);background:#0A192F;color:#E6EAF2;font-size:14px;"><textarea name="message" rows="4" placeholder="Briefly describe your AI system(s) or question (optional)" style="padding:14px 16px;border-radius:12px;border:1px solid rgba(201,169,97,.35);background:#0A192F;color:#E6EAF2;font-size:14px;font-family:inherit;resize:vertical;"></textarea><button type="submit" style="background:#C9A961;color:#0A192F;border:0;border-radius:999px;padding:14px 28px;font-weight:700;font-size:15px;cursor:pointer;justify-self:start;">Send message</button><p style="color:#A8B4C9;font-size:13px;margin:8px 0 0;">We respond within 1 business day. Or email <a href="mailto:info@normaaigov.com" style="color:#C9A961;">info@normaaigov.com</a> directly. NDA available.</p></form></div>';
+    footer.parentNode.insertBefore(secForm, footer);
+
+    var form = document.getElementById('ai-contact-form');
+    if (form) {
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var fd = new FormData(form);
+        var subject = 'Inquiry from ' + (fd.get('company') || fd.get('name') || fd.get('email') || 'website');
+        var body = 'Name: ' + (fd.get('name') || '') + '\r\n' +
+                   'Company: ' + (fd.get('company') || '') + '\r\n' +
+                   'Email: ' + (fd.get('email') || '') + '\r\n\r\n' +
+                   'Message:\r\n' + (fd.get('message') || '') + '\r\n';
+        window.location.href = 'mailto:info@normaaigov.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      });
+    }
+
+    // 7) Footer disclaimer + legal links
+    var legal = document.createElement('div');
+    legal.id = 'ai-act-legal-footer';
+    legal.style.cssText = 'margin-top:16px;padding-top:14px;border-top:1px solid rgba(201,169,97,.2);color:#A8B4C9;font-size:12px;line-height:1.7;';
+    legal.innerHTML = 'AI Act Advisory provides compliance support and does not constitute legal advice. Not a law firm. <a href="/disclaimer.html" style="color:#C9A961;">Full disclaimer</a> · <a href="/terms.html" style="color:#C9A961;">Terms</a> · <a href="/privacy.html" style="color:#C9A961;">Privacy</a> · <a href="/cookies.html" style="color:#C9A961;">Cookies</a> · <a href="/accessibility.html" style="color:#C9A961;">Accessibility</a> · <a href="/dpa.html" style="color:#C9A961;">DPA</a>';
+    footer.appendChild(legal);
+
+    // 8) Payment buttons under Plans & Pricing
+    if (pricingH) {
+      var PAY_LINKS = {
+        gap: 'mailto:billing@normaaigov.com?subject=Pay%20%E2%82%AC3%2C000%20Gap%20Assessment',
+        implementation: 'mailto:billing@normaaigov.com?subject=Pay%20Implementation',
+        retainer: 'mailto:billing@normaaigov.com?subject=Pay%20Monthly%20Retainer'
+      };
+      var bar = document.createElement('div');
+      bar.id = 'ai-pay-buttons';
+      bar.style.cssText = 'max-width:1100px;margin:24px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;';
+      function mk(label, plan){ var a=document.createElement('a'); a.textContent=label; a.setAttribute('data-plan',plan); a.href=PAY_LINKS[plan]; a.style.cssText='background:#C9A961;color:#0A192F;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;'; return a; }
+      bar.appendChild(mk('Pay €3,000 Gap Assessment','gap'));
+      bar.appendChild(mk('Pay Implementation (from €12,000)','implementation'));
+      bar.appendChild(mk('Pay Monthly Retainer','retainer'));
+      var p = pricingH.closest('section');
+      if (p) p.appendChild(bar);
+    }
+  }, 800);
+});
+</script>
+<!-- AI-ACT-FINAL-FIX -->
+<script is:inline>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    document.querySelectorAll('[data-motion="fade"]').forEach(function(el){
+      var spans = el.querySelectorAll(':scope > span');
+      if (spans.length >= 5) {
+        el.style.setProperty('display', 'flex', 'important');
+        el.style.setProperty('flex-wrap', 'wrap', 'important');
+        el.style.setProperty('justify-content', 'center', 'important');
+        el.style.setProperty('align-items', 'center', 'important');
+        el.style.setProperty('gap', '8px 20px', 'important');
+        el.style.setProperty('width', '100%', 'important');
+        el.style.setProperty('opacity', '1', 'important');
+        el.style.setProperty('max-width', '1100px', 'important');
+        el.style.setProperty('margin', '0 auto', 'important');
+        spans.forEach(function(s){
+          s.style.setProperty('opacity', '1', 'important');
+          s.style.setProperty('font-size', '0.85rem', 'important');
+          s.style.setProperty('flex-shrink', '0', 'important');
+          s.style.setProperty('color', '#C7D0E0', 'important');
+        });
+      }
+    });
+    document.querySelectorAll('footer a[href="#"]').forEach(function(a){
+      if (a.textContent.trim() === 'AI Act Advisory') {
+        a.setAttribute('href', '/about.html');
+        a.removeAttribute('target');
+      }
+    });
+  }, 1200);
+});
+</script>
 </body>
 </html>

@@ -1,7 +1,10 @@
 {
   "pl": {
-    "eyebrow": "Jak działamy",
-    "headingLines": ["Podejście, które przynosi", "mierzalne efekty"],
+    "eyebrow": "EU AI ACT / GOVERNANCE / READINESS",
+    "headingLines": [
+      "Podejście, które przynosi",
+      "mierzalne efekty"
+    ],
     "steps": [
       {
         "num": "01",
@@ -21,8 +24,11 @@
     ]
   },
   "en": {
-    "eyebrow": "How we work",
-    "headingLines": ["An approach that brings", "measurable results"],
+    "eyebrow": "EU AI ACT / GOVERNANCE / READINESS",
+    "headingLines": [
+      "An approach that brings",
+      "measurable results"
+    ],
     "steps": [
       {
         "num": "01",

@@ -2,12 +2,27 @@
   "nav": {
     "logo": "QA Fixture",
     "links": [
-      { "label": "Start", "href": "/qa/mobile-fixture/" },
-      { "label": "O nas", "href": "/qa/mobile-fixture/#about" },
-      { "label": "Usługi", "href": "/qa/mobile-fixture/#services" },
-      { "label": "Kontakt", "href": "/qa/mobile-fixture/#contact" }
+      {
+        "label": "Start",
+        "href": "/qa/mobile-fixture/"
+      },
+      {
+        "label": "O nas",
+        "href": "/qa/mobile-fixture/#about"
+      },
+      {
+        "label": "Usługi",
+        "href": "/qa/mobile-fixture/#services"
+      },
+      {
+        "label": "Kontakt",
+        "href": "/qa/mobile-fixture/#contact"
+      }
     ],
-    "cta": { "label": "Umów rozmowę", "href": "/qa/mobile-fixture/#contact" }
+    "cta": {
+      "label": "Umów rozmowę",
+      "href": "/qa/mobile-fixture/#contact"
+    }
   },
   "hero": {
     "tagline": "Najlepsze rozwiązania",
@@ -50,8 +65,16 @@
   ],
   "marquee": {
     "items": [
-      "Technologia", "Innowacja", "Automatyzacja", "Optymalizacja", "Digitalizacja",
-      "Transformacja", "Analityka", "Integracja", "Wirtualizacja", "Modernizacja"
+      "Technologia",
+      "Innowacja",
+      "Automatyzacja",
+      "Optymalizacja",
+      "Digitalizacja",
+      "Transformacja",
+      "Analityka",
+      "Integracja",
+      "Wirtualizacja",
+      "Modernizacja"
     ]
   },
   "form": {
@@ -68,10 +91,22 @@
   "footer": {
     "about": "Profesjonalna firma świadcząca usługi cyfrowe od 2010 roku. Specjalizujemy się w tworzeniu stron internetowych, optymalizacji wydajności i doradztwie technicznym dla biznesu.",
     "links": [
-      { "label": "Start", "href": "/qa/mobile-fixture/" },
-      { "label": "Polityka prywatności", "href": "/qa/mobile-fixture/polityka-prywatnosci/" },
-      { "label": "Regulamin", "href": "/qa/mobile-fixture/regulamin/" },
-      { "label": "Kontakt", "href": "/qa/mobile-fixture/#contact" }
+      {
+        "label": "Start",
+        "href": "/qa/mobile-fixture/"
+      },
+      {
+        "label": "Polityka prywatności",
+        "href": "/qa/mobile-fixture/polityka-prywatnosci/"
+      },
+      {
+        "label": "Regulamin",
+        "href": "/qa/mobile-fixture/regulamin/"
+      },
+      {
+        "label": "Kontakt",
+        "href": "/qa/mobile-fixture/#contact"
+      }
     ],
     "copyright": "QA Fixture 2026. Wszelkie prawa zastrzeżone."
   },

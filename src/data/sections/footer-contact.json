@@ -6,7 +6,7 @@
     "pricing": "Wycena",
     "quickLinks": "Szybkie linki",
     "legal": "Informacje",
-    "webscale": "WebScale",
+    "webscale": "AI Act Advisory",
     "rightsReserved": "Wszelkie prawa zastrzeżone.",
     "realization": "Realizacja"
   },
@@ -18,21 +18,45 @@
     "saturday": "Soboty: Do ustalenia",
     "city": "Warszawa",
     "region": "mazowieckie",
-    "pricing": ["Darmowa wycena", "Profesjonalne doradztwo"],
+    "pricing": [
+      "Darmowa wycena",
+      "Profesjonalne doradztwo"
+    ],
     "social": {
       "facebook": "",
       "googleMaps": ""
     },
     "quickLinks": [
-      { "label": "O nas", "href": "/o-nas/" },
-      { "label": "Usługi", "href": "/uslugi/" },
-      { "label": "Cennik", "href": "/cennik/" },
-      { "label": "Kontakt", "href": "/kontakt/" }
+      {
+        "label": "O nas",
+        "href": "/o-nas/"
+      },
+      {
+        "label": "Usługi",
+        "href": "/uslugi/"
+      },
+      {
+        "label": "Cennik",
+        "href": "/cennik/"
+      },
+      {
+        "label": "Kontakt",
+        "href": "/kontakt/"
+      }
     ]
   },
   "legal": [
-    { "label": "Polityka Prywatności", "href": "/polityka-prywatnosci/" },
-    { "label": "Regulamin", "href": "/regulamin/" },
-    { "label": "Cookies", "href": "/cookies/" }
+    {
+      "label": "Polityka Prywatności",
+      "href": "/polityka-prywatnosci/"
+    },
+    {
+      "label": "Regulamin",
+      "href": "/regulamin/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    }
   ]
 }

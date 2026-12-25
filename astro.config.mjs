@@ -13,6 +13,7 @@ export default defineConfig({
   devToolbar: {
     enabled: false,
   },
+  server: { host: true },
   site: BUILD_SITE_URL,
   base: undefined,
   compressHTML: !IS_HTML_EXPORT,

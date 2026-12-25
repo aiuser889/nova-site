@@ -5,6 +5,6 @@
   "primaryHref": "/kontakt/",
   "secondaryLabel": "Poznaj ofertę",
   "secondaryHref": "/uslugi/",
-  "image": "/assets/images/t001-nova/t001-nova-cta-mountains.webp",
-  "imageAlt": "Górski krajobraz jako tło sekcji kontaktowej"
+  "image": "/assets/images/ai-act-cta.svg",
+  "imageAlt": "/assets/images/ai-act-cta.svg"
 }

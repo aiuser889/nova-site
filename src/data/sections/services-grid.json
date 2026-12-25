@@ -55,7 +55,7 @@
         "title": "Renovation & Finishing",
         "description": "Complete renovations of apartments and houses, from demolition work to turnkey finishing, on time and within budget.",
         "href": "/kontakt/",
-        "linkLabel": "Get in touch"
+        "linkLabel": "Start Free Check"
       },
       {
         "image": "/assets/placeholders/image-landscape.svg",
@@ -63,7 +63,7 @@
         "title": "Repairs & Maintenance",
         "description": "Fast response to failures, minor repairs and regular maintenance of installations and equipment to avoid costly breakdowns.",
         "href": "/kontakt/",
-        "linkLabel": "Get in touch"
+        "linkLabel": "Start Free Check"
       },
       {
         "image": "/assets/placeholders/image-landscape.svg",
@@ -71,7 +71,7 @@
         "title": "Design & Layout",
         "description": "We help plan room layouts, choose materials and colors, and create a functional, stylish space.",
         "href": "/kontakt/",
-        "linkLabel": "Get in touch"
+        "linkLabel": "Start Free Check"
       },
       {
         "image": "/assets/placeholders/image-landscape.svg",
@@ -79,7 +79,7 @@
         "title": "Inspections & Reviews",
         "description": "Professional technical inspections of properties before purchase, rent or construction work, with a clear defect report.",
         "href": "/kontakt/",
-        "linkLabel": "Get in touch"
+        "linkLabel": "Start Free Check"
       },
       {
         "image": "/assets/placeholders/image-landscape.svg",
@@ -87,7 +87,7 @@
         "title": "Consulting & Coordination",
         "description": "Help choosing contractors, supervision of the works and contact with specialists in one place, without stress and chaos.",
         "href": "/kontakt/",
-        "linkLabel": "Get in touch"
+        "linkLabel": "Start Free Check"
       }
     ]
   }

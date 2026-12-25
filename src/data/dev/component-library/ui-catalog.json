@@ -1,7 +1,13 @@
 {
   "groups": [
-    { "id": "ui", "label": "UI" },
-    { "id": "patterns", "label": "Patterns" }
+    {
+      "id": "ui",
+      "label": "UI"
+    },
+    {
+      "id": "patterns",
+      "label": "Patterns"
+    }
   ],
   "items": [
     {

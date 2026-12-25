@@ -4,7 +4,7 @@ import path from 'node:path';
 // Single source of truth for site / client project configuration.
 // Edit THIS file when changing domain.
 // Environment domain used during build.
-export const SITE_URL = 'https://webscale.pl/preview/nova/';
+export const SITE_URL = 'https://normaaigov.com/';
 // Why: a "Deploy to Vercel" clone has no PUBLIC_SITE_URL, so without this fallback
 // it would build with the /preview/nova/ asset prefix and break on the root domain.
 const vercelSiteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -25,7 +25,7 @@ export const BUILD_SCOPE = {
   // Allowlist of paths to keep in build. Empty [] = all.
   // Prefix works: '/pl' keeps '/pl/', '/pl/cookies/' etc.
   // 404 is always kept regardless of this list.
-  pages: ['/', '/pl', '/cookies', '/polityka-prywatnosci'],
+  pages: ['/'],
   // Denylist — always removed from dist/ (dev-only, prototypes, demo).
   // Entry matches by first path segment. Dev and QA stay out of production build.
   forceRemove: ['starwind-demo', 'layout-test', 'roofing', 'dev', 'qa'],

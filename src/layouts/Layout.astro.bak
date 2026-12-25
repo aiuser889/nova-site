@@ -1,0 +1,567 @@
+---
+import '@styles/global.css';
+// Full regular Phosphor set is generated from package version for development.
+// After build src/scripts/prune-phosphor-css.mjs removes unused rules from dist.
+import '@styles/.generated/phosphor.css';
+import { ClientRouter } from 'astro:transitions';
+import { IS_HTML_EXPORT } from '../../site.config.mjs';
+import seo from '@data/global/seo.json';
+import company from '@data/global/company.json';
+import customCode from '@data/global/custom-code.json';
+import Schema from '@components/ui/atoms/Schema.astro';
+import Toast from '@components/ui/atoms/Toast.astro';
+import FloatingBar from '@components/ui/molecules/FloatingBar.astro';
+import CookieConsent from '@/components/ui/molecules/CookieConsent.astro';
+import ImageLightbox from '@/components/ui/molecules/ImageLightbox.astro';
+import MobileDrawer from '@components/ui/molecules/Navbar/shared/MobileDrawer.astro';
+import { SECTION_REGISTRY } from '@config/section-registry';
+import { ACTIVE_TEMPLATE } from '@/config/template';
+import { SITE_LOCALE } from '../../site.config.mjs';
+import { normalizePublicBasePath, resolvePublicBasePath } from '@utils/public-base-path.mjs';
+import Navbar from '@components/ui/molecules/Navbar.astro';
+import FooterColumnsBlock from '@components/registry/shell/FooterColumnsBlock.astro';
+import FooterMinimalBlock from '@components/registry/shell/FooterMinimalBlock.astro';
+import FooterPromoBlock from '@components/registry/shell/FooterPromoBlock.astro';
+import NovaFooterBlock from '@components/registry/shell/NovaFooterBlock.astro';
+import NovaDemoBanner from '@components/ui/molecules/NovaDemoBanner.astro';
+import type { NovaLocale } from '@utils/nova-i18n';
+
+
+interface Props {
+	title?: string;
+	description?: string;
+	ogImage?: string;
+	noIndex?: boolean;
+	/** Page language code used to keep document metadata aligned with the rendered locale. */
+	lang?: string;
+	locale?: NovaLocale;
+	theme?: string;
+	/** Optional `.ui-section` background pattern (Developer Studio). */
+	sectionPattern?: 'off' | 'repeat' | 'mesh' | 'noise';
+	/** JSON-LD set: `affiliate` = only WebSite (without LocalBusiness from global company). */
+	schemaTemplate?: 'default' | 'affiliate';
+	bodyClass?: string;
+	/** Navbar variant rendered globally (fallback: defaultVariant from registry). */
+	navbarVariant?: string;
+	/** Navbar theme (light/dark/transparent). */
+	navbarTheme?: 'light' | 'dark' | 'transparent';
+	/** Footer variant rendered globally (fallback: defaultVariant from registry). */
+	footerVariant?: string;
+	/** When true (floating navbar + hero), first section starts at top without compensation. */
+	fullBleedTop?: boolean;
+	/** Disables shell (navbar/footer), used in isolated iframe previews. */
+	showShell?: boolean;
+	/** Disables scripts and interactive elements for static iframe previews. */
+	clientRuntime?: boolean;
+	/** Enables Lenis smooth scroll only on pages that need it. */
+	enableLenis?: boolean;
+}
+
+// Staging/Netlify preview should be noindex even when seo.index = true.
+// Netlify sets NETLIFY='true' in build, STAGING is convenient override
+// for other environments (e.g. Vercel preview). Props noIndex always wins
+// because destructuring uses default only when prop is missing.
+// By default (seo.index = false in seo.json) site is noindex, follow;
+// client explicitly enables indexing by setting index to true.
+const isStaging = import.meta.env.NETLIFY === 'true' || import.meta.env.STAGING === 'true';
+const reviewApiUrl = import.meta.env.PUBLIC_REVIEW_API_URL || '';
+const reviewProject = import.meta.env.PUBLIC_REVIEW_PROJECT || '';
+
+const { 
+	title = seo.defaultTitle, 
+	description = seo.defaultDescription,
+	ogImage = seo.defaultOgImage,
+	noIndex = isStaging || !seo.index,
+	lang = SITE_LOCALE,
+	locale = SITE_LOCALE === 'en' ? 'en' : 'pl',
+	theme: themeProp,
+	sectionPattern = 'off',
+	schemaTemplate = 'default',
+	bodyClass = '',
+	navbarVariant = SECTION_REGISTRY.navbar.defaultVariant,
+	navbarTheme = 'light',
+	footerVariant = SECTION_REGISTRY.footer.defaultVariant,
+	fullBleedTop = false,
+	showShell = true,
+	clientRuntime = true,
+	enableLenis = true,
+} = Astro.props;
+
+// Meta robots value: noindex wins, for public pages follow from seo.json decides.
+const robotsContent = `${noIndex ? 'noindex' : 'index'}, ${seo.follow ? 'follow' : 'nofollow'}`;
+
+// Theme from props, URL param or default from active template
+const urlTheme = Astro.url.searchParams.get('theme');
+
+const theme = themeProp || urlTheme || (ACTIVE_TEMPLATE as string);
+
+// Why: siteUrl comes from company.json (SSOT of company data), Astro.site
+// (site.config.mjs) overrides it if set in build config.
+const publicSiteUrl = process.env.PUBLIC_SITE_URL || Astro.site || company.siteUrl;
+// Why: Vercel Web Analytics shows which catalog sends visitors to our demo; buyer deployments must not load it.
+const isWebScaleVercelDemo = new URL(publicSiteUrl).hostname === 'webscale-nova.vercel.app';
+// Why: ta sama funkcja liczy bazę w prefix-base-assets.mjs, więc preload i url() w CSS
+// zawsze wskazują ten sam plik. Dev nie uruchamia skryptu, więc bierze BASE_URL.
+const sitePathBase = resolvePublicBasePath({
+	publicBasePath: process.env.PUBLIC_BASE_PATH,
+	publicSiteUrl,
+});
+const normalizedBasePath = sitePathBase ? `/${sitePathBase}` : '';
+const assetBasePath = import.meta.env.DEV && !process.env.PUBLIC_BASE_PATH
+	? normalizePublicBasePath(import.meta.env.BASE_URL)
+	: sitePathBase;
+const normalizedAssetBasePath = assetBasePath ? `/${assetBasePath}` : '';
+const publicAsset = (assetPath: string) => `${normalizedAssetBasePath}/${assetPath.replace(/^\/+/, '')}`;
+const siteOrigin = new URL(publicSiteUrl).origin;
+const canonicalPath = `${normalizedBasePath}${Astro.url.pathname === '/' ? '/' : Astro.url.pathname}`;
+const canonicalURL = new URL(canonicalPath, siteOrigin).href;
+
+// Why: og:image must be absolute URL (protocol + host) because Facebook,
+// LinkedIn and Twitter don't render relative paths like /og-image.png.
+// Normalize relative path to full address before rendering meta tags.
+const ogImageAbsolute = ogImage
+	? new URL(publicAsset(ogImage), siteOrigin).href
+	: undefined;
+
+// Why: the project data can provide optional custom code (pixels, chat widgets).
+// customHead goes to <head> (analytics, meta tags), customBodyEnd at page end
+// (chat widgets, scripts loaded at end). Both rendered with set:html
+// because it's raw HTML/Script, not content to escape.
+const customHead = customCode.customHead || "";
+const customBodyEnd = customCode.customBodyEnd || "";
+
+const componentToolBodyClasses = ['component-library', 'component-preview-page', 'component-frame'];
+const bodyClassNames = bodyClass.split(/\s+/);
+const isComponentToolPage = bodyClassNames.some((className) => componentToolBodyClasses.includes(className));
+// Iframe thumbnails must stay static to avoid running many observers
+// and animations at once. Full preview keeps hover, so we disable
+// motion only for thumbnails.
+const isComponentThumbnail = bodyClassNames.includes('component-frame-thumbnail');
+
+// Identyfikatory są publiczne, ale środowisko preview może podmienić je bez zapisywania ich w repozytorium.
+const resolveAnalyticsId = (environmentValue: unknown, configuredValue: unknown) => {
+  if (typeof environmentValue === 'string') return environmentValue.trim();
+  return typeof configuredValue === 'string' ? configuredValue.trim() : '';
+};
+
+// Analytics config injected only after cookie consent.
+// Object embedded as JSON literal (define:vars) under window.__ANALYTICS__.
+const analyticsConfig = {
+  googleAnalyticsId: resolveAnalyticsId(
+    import.meta.env.PUBLIC_GA4_MEASUREMENT_ID,
+    seo.analytics?.googleAnalyticsId,
+  ),
+  googleTagManagerId: seo.analytics?.googleTagManagerId || '',
+  facebookPixelId: seo.analytics?.facebookPixelId || '',
+  clarityId: resolveAnalyticsId(import.meta.env.PUBLIC_CLARITY_ID, seo.analytics?.clarityId),
+};
+const hasOptionalTracking = Object.values(analyticsConfig).some(Boolean);
+
+// Why: navbar and footer are GLOBAL. Layout renders them on every
+// page (fallback to defaultVariant from registry), so no subpage appears
+// without navigation or footer. Pages can override variant via props
+// (e.g. index: floating as overlay on hero). Unknown variant from config
+// also falls back to defaultVariant instead of rendering without shell.
+const navbarEntry = SECTION_REGISTRY.navbar;
+const navbarVariantKey = navbarEntry?.variants[navbarVariant] ? navbarVariant : navbarEntry?.defaultVariant;
+const navbarResolved = navbarEntry?.variants[navbarVariantKey]?.component
+	? { component: Navbar, layout: navbarVariantKey }
+	: null;
+
+const footerEntry = SECTION_REGISTRY.footer;
+const footerComponents: Record<string, any> = {
+	FooterColumnsBlock,
+	FooterMinimalBlock,
+	FooterPromoBlock,
+	NovaFooterBlock,
+};
+const footerComponentName = footerEntry?.variants[footerVariant]?.component;
+const footerResolved = footerComponentName && footerComponents[footerComponentName]
+	? { component: footerComponents[footerComponentName] }
+	: null;
+
+// Why: fixed navbar needs height compensation on <main>. Floating
+// navbar is transparent overlay on hero (fullBleedTop), so first
+// section must start at the very top.
+const mainPaddingStyle = fullBleedTop
+	? 'padding-top: 0'
+	: 'padding-top: calc(var(--site-header-height, 5.75rem) + var(--hero-below-header-gap, 0.75rem))';
+---
+
+<!DOCTYPE html>
+	<html
+		lang={lang}
+	data-theme={theme}
+	data-lenis={enableLenis ? 'true' : undefined}
+	data-motion-disabled={isComponentThumbnail ? '' : undefined}
+	{...(sectionPattern !== 'off' ? { 'data-section-pattern': sectionPattern } : {})}
+>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		{theme === 'nova' && (
+			<>
+				<!-- Nova uses these local fonts above the fold; preload prevents fallback text from changing the layout. -->
+				<link rel="preload" as="font" type="font/woff2" href={publicAsset('/fonts/satoshi-400.woff2')} crossorigin />
+				<link rel="preload" as="font" type="font/woff2" href={publicAsset('/fonts/satoshi-500.woff2')} crossorigin />
+				<link rel="preload" as="font" type="font/woff2" href={publicAsset('/fonts/satoshi-700.woff2')} crossorigin />
+				<link rel="preload" as="font" type="font/woff2" href={publicAsset('/fonts/satoshi-900.woff2')} crossorigin />
+			</>
+		)}
+		{import.meta.env.DEV && (
+			<>
+				<script is:inline>
+					(function () {
+					var fontStorageKey = 'fst-active';
+					var allowedFontValues = ['default', 'classic', 'editorial', 'minimal'];
+					var themeStorageKey = 'starter-theme-preview';
+					var allowedThemeValues = ['nova'];
+
+					try {
+						var savedFontValue = window.localStorage.getItem(fontStorageKey);
+						if (allowedFontValues.indexOf(savedFontValue) !== -1) {
+							document.documentElement.setAttribute('data-font-set', savedFontValue);
+						}
+
+						// Strona z domyślnym motywem może mieć zapisany podgląd innej palety.
+						// Trzeba ustawić ją przed pierwszym renderem, aby uniknąć przeskoku stylów.
+						var serverTheme = document.documentElement.getAttribute('data-theme');
+						var savedThemeValue = window.localStorage.getItem(themeStorageKey);
+						if (serverTheme === 'default' && allowedThemeValues.indexOf(savedThemeValue) !== -1) {
+							document.documentElement.setAttribute('data-theme', savedThemeValue);
+						}
+					} catch (error) {
+						// Brak dostępu do localStorage nie może blokować renderowania strony.
+					}
+					})();
+				</script>
+			</>
+		)}
+		{
+			// Why: project data can provide a custom favicon
+			// (company.branding.favicon). Fallback to default favicon set.
+			company.branding.favicon ? (
+				<link rel="icon" type="image/png" href={company.branding.favicon} />
+			) : (
+				<>
+					<link rel="icon" type="image/svg+xml" href={publicAsset('/favicon.svg')} />
+					<link rel="apple-touch-icon" href={publicAsset('/apple-touch-icon.png')} />
+					<link rel="shortcut icon" href={publicAsset('/favicon.svg')} />
+				</>
+			)
+		}
+		<meta name="generator" content={Astro.generator} />
+		<script is:inline>
+			if (
+				document.documentElement.hasAttribute('data-motion-disabled') ||
+				document.documentElement.hasAttribute('data-motion-static')
+			) {
+				document.documentElement.removeAttribute('data-motion-ready');
+			} else {
+				document.documentElement.setAttribute('data-motion-ready', '');
+				// Why: hidden state is set by CSS immediately, revealed only by motion.js.
+				// If script fails to load (network error, 404), content would stay
+				// at opacity: 0. After timeout we remove data-motion-ready; if it
+				// arrives later anyway, reveal has no visual effect and nothing breaks.
+				setTimeout(function () {
+					if (!window.__webscaleFadeMotion) {
+						document.documentElement.removeAttribute('data-motion-ready');
+					}
+				}, 3000);
+			}
+		</script>
+		{clientRuntime && !IS_HTML_EXPORT && <ClientRouter />}
+		{/* Without ClientRouter nothing fires astro:page-load on the first visit, so the export sends it once the page is ready. */}
+		{IS_HTML_EXPORT && <script is:inline>document.addEventListener('DOMContentLoaded', () => document.dispatchEvent(new Event('astro:page-load')));</script>}
+		<Schema template={schemaTemplate} />
+		<!-- Content Security Policy -->
+		<meta http-equiv="Content-Security-Policy" content="
+			default-src 'self';
+			script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://unpkg.com https://www.clarity.ms https://scripts.clarity.ms https://static.cloudflareinsights.com;
+			style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com;
+			font-src 'self' data: https://fonts.gstatic.com https://unpkg.com;
+			img-src 'self' data: blob: https://www.google-analytics.com https://www.google.pl https://www.facebook.com https://images.unsplash.com;
+			connect-src 'self' https://www.google-analytics.com https://region1.analytics.google.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms;
+			frame-src 'self' https://open.spotify.com https://www.youtube.com https://www.google.com https://maps.google.com https://www.openstreetmap.org;
+			form-action 'self';
+			base-uri 'self';
+		" />
+		<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+		<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="robots" content={robotsContent} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageAbsolute} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={title} />
+		<meta property="og:locale" content={lang === 'en' ? 'en_US' : lang === 'de' ? 'de_DE' : lang === 'pl' ? 'pl_PL' : `${lang}_${lang.toUpperCase()}`} />
+
+		<!-- Twitter/X: without twitter:card links get no card preview -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageAbsolute} />
+
+		<!-- SEO Best Practices -->
+		<link rel="canonical" href={canonicalURL} />
+		{
+			// Custom code from client (pixels, meta, analytics scripts).
+			customHead && <Fragment set:html={customHead} />
+		}
+		{isWebScaleVercelDemo && <script is:inline defer src="/_vercel/insights/script.js"></script>}
+
+	</head>
+	<body
+		class:list={['min-h-screen flex flex-col ui-bg-page font-sans text-brand-dark antialiased selection:bg-brand-primary/10 selection:text-brand-primary', bodyClass]}
+		data-review-api={reviewApiUrl || undefined}
+		data-review-project={reviewProject || undefined}
+	>
+		{clientRuntime && <MobileDrawer locale={locale} />}
+		{showShell && theme === 'nova' && <NovaDemoBanner locale={locale} />}
+		{showShell && navbarResolved && (
+			<div class:list={theme === 'nova' ? ['relative'] : []}>
+				<navbarResolved.component layout={navbarResolved.layout} theme={navbarTheme} locale={locale} />
+			</div>
+		)}
+		<!-- Why: without transition:animate on main, view transitions can leave stale layout state
+		     (ClientRouter + zero directives). Astro swaps DOM without fading
+		     main, and scroll is reset by lenis.js after after-swap (behavior:instant),
+		     so there is no "scroll up" effect when navigating from mid-page. -->
+		<main class="flex-1 flex flex-col" style={mainPaddingStyle}>
+			<slot />
+		</main>
+		{showShell && footerResolved && <footerResolved.component locale={locale} />}
+
+		<!-- Scripts -->
+		<slot name="scripts" />
+
+		{/* The motion engine owns all reveal timing and reinitializes after View Transitions. */}
+		{clientRuntime && <script is:inline data-astro-rerun src="/js/motion.js" defer></script>}
+		<!-- Fix page "sliding": global scroll-behavior:smooth (core.css) causes
+		     View Transition to ANIMATE scroll to top instead of jumping after
+		     inserting new page. We disable smooth only during transition and
+		     restore after (anchors /#section still scroll smoothly). -->
+		{clientRuntime && <script is:inline>
+			document.addEventListener('astro:before-swap', function () {
+				document.documentElement.style.scrollBehavior = 'auto';
+			});
+			document.addEventListener('astro:page-load', function () {
+				document.documentElement.style.scrollBehavior = '';
+			});
+		</script>}
+		{clientRuntime && <script is:inline data-astro-rerun src="/js/navbar.js" defer></script>}
+		{clientRuntime && <script is:inline data-astro-rerun src="/js/form-handler.js" defer></script>}
+		{clientRuntime && <script is:inline data-astro-rerun src="/js/accordion.js" defer></script>}
+		<!-- Lenis aktywny, inicjalizacja w public/js/lenis.js z guardem data-astro-rerun -->
+		{clientRuntime && enableLenis && <script is:inline src="/js/lenis-lib.min.js" defer></script>}
+		{clientRuntime && enableLenis && <script is:inline src="/js/lenis.js" defer></script>}
+
+		{clientRuntime && <script is:inline data-astro-rerun define:vars={{ analyticsConfig }}>window.__ANALYTICS__ = analyticsConfig;</script>}
+		<!-- Analytics must not delay first render, defer keeps cookie consent compatibility. -->
+		{clientRuntime && <script is:inline data-astro-rerun src="/js/analytics.js" defer></script>}
+		{clientRuntime && <script is:inline data-astro-rerun src="/js/theme-switcher.js" defer></script>}
+		{clientRuntime && hasOptionalTracking && <CookieConsent />}
+	        {clientRuntime && <Toast />}
+	        {clientRuntime && <FloatingBar />}
+	        {clientRuntime && <ImageLightbox />}
+	{
+		// Custom code from client at page end (chat widgets, scripts loaded at end).
+		customBodyEnd && <Fragment set:html={customBodyEnd} />
+	}
+<!-- AI-ACT-INJECT -->
+<script is:inline>
+(function(){
+  function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function(){
+    document.querySelectorAll('a[href*="webscale.pl"], a[href*="template-t001-nova"], a[href*="github.com/Wiktorkulas51"]').forEach(function(a){ a.style.display='none'; });
+    document.querySelectorAll('div,section,header,aside').forEach(function(el){
+      var t = (el.textContent||'').trim();
+      if (t && t.length < 260 && (t.indexOf('This template was designed')>=0 || t.indexOf('Download template')>=0 || t.indexOf('Request customization')>=0)) { el.style.display='none'; }
+    });
+    var footer = document.querySelector('footer');
+    if (footer && !document.getElementById('ai-act-contact-block')) {
+      var div = document.createElement('div');
+      div.id = 'ai-act-contact-block';
+      div.style.cssText = 'margin-top:24px;padding-top:18px;border-top:1px solid rgba(201,169,97,.35);color:#E6EAF2;font-size:14px;line-height:1.8;';
+      div.innerHTML = '<strong style="color:#C9A961;">Contact</strong><br><a href="mailto:info@normaaigov.com" style="color:#E6EAF2;">info@normaaigov.com</a> · <a href="mailto:contact@normaaigov.com" style="color:#E6EAF2;">contact@normaaigov.com</a> · <a href="mailto:support@normaaigov.com" style="color:#E6EAF2;">support@normaaigov.com</a> · <a href="mailto:billing@normaaigov.com" style="color:#E6EAF2;">billing@normaaigov.com</a>';
+      footer.appendChild(div);
+    }
+    if (!document.getElementById('free-check')) {
+      function question(n, text){
+        return '<fieldset style="border:1px solid rgba(201,169,97,.35);border-radius:14px;padding:16px;background:#0D1F3C;"><legend style="color:#C9A961;font-weight:700;padding:0 8px;">Question '+n+'</legend><p style="margin:0 0 12px;color:#E6EAF2;">'+text+'</p><label style="margin-right:20px;color:#E6EAF2;"><input type="radio" name="q'+n+'" value="Yes" required> Yes</label><label style="color:#E6EAF2;"><input type="radio" name="q'+n+'" value="No"> No</label></fieldset>';
+      }
+      var sec = document.createElement('section');
+      sec.id = 'free-check';
+      sec.style.cssText = 'background:#0A192F;color:#E6EAF2;padding:64px 24px;border-top:1px solid rgba(201,169,97,.25);';
+      sec.innerHTML = '<div style="max-width:900px;margin:0 auto;"><h2 style="color:#fff;font-size:34px;margin:0 0 12px;">Free AI Act Check — 5 questions</h2><p style="color:#A8B4C9;margin:0 0 24px;">Answer 5 yes/no questions. A human analyst and AI tool review your answers and send a written preliminary report at no cost.</p><form id="ai-act-check-form" style="display:grid;gap:16px;">' +
+        question(1,'Does your AI system use any prohibited practice under Article 5 (subliminal manipulation, social scoring, emotion recognition in the workplace)?') +
+        question(2,'Is your system a safety component of a CE-marked product or listed in Annex III (employment, education, financial services)?') +
+        question(3,'Does your system interact directly with people via chat, generate synthetic content, or perform emotion/biometric classification?') +
+        question(4,'Does your system make or materially influence decisions about individuals (recruitment, credit, access to services)?') +
+        question(5,'If you answered No to all above, would you like a written confirmation of likely minimal/low risk?') +
+        '<button type="submit" style="background:#C9A961;color:#0A192F;border:0;border-radius:999px;padding:14px 28px;font-weight:700;cursor:pointer;">Send answers via email</button><p style="color:#A8B4C9;font-size:13px;margin:0;">Or email <a href="mailto:info@normaaigov.com" style="color:#C9A961;">info@normaaigov.com</a> directly. NDA available before detailed review.</p></form></div>';
+      var f = document.querySelector('footer');
+      if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else document.body.appendChild(sec);
+      var form = document.getElementById('ai-act-check-form');
+      if (form) form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var fd = new FormData(form);
+        var body = 'Free AI Act Check answers:\r\n';
+        for (var i=1;i<=5;i++){ body += 'Q'+i+': '+(fd.get('q'+i)||'Not answered')+'\r\n'; }
+        body += '\r\nCompany:\r\nName:\r\nEmail:\r\n';
+        window.location.href = 'mailto:info@normaaigov.com?subject=' + encodeURIComponent('Free AI Act Check') + '&body=' + encodeURIComponent(body);
+      });
+    }
+    document.querySelectorAll('a').forEach(function(a){
+      var t=(a.textContent||'').trim();
+      if (t==='Start Free Check' || t==='Start a project') a.setAttribute('href','#free-check');
+      if (t==='View Pricing' || t==='Explore our services') a.setAttribute('href','#services');
+      if (t==='See anonymized profiles') a.setAttribute('href','#profiles');
+      if (t==='Contact' || t==="Let's talk") a.setAttribute('href','mailto:info@normaaigov.com');
+    });
+  });
+})();
+</script>
+<!-- AI-ACT-FIX3 -->
+<script is:inline>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    try {
+      var PAY_LINKS = { gap: '#', implementation: '#', retainer: '#' };
+      document.querySelectorAll('a').forEach(function(a){
+        var t = (a.textContent || '').trim();
+        if (t === 'Start Free Check' || t === 'Start a project') a.setAttribute('href', '/free-check.html');
+        if (t === 'Contact' || t === "Let's talk") a.setAttribute('href', '/contact.html');
+        if (t === 'View Pricing' || t === 'Explore our services') a.setAttribute('href', '#services');
+        if (t === 'See anonymized profiles') a.setAttribute('href', '#profiles');
+      });
+      document.querySelectorAll('a[href*="webscale.pl"],a[href*="template-t001-nova"],a[href*="github.com/Wiktorkulas51"]').forEach(function(a){ a.style.display = 'none'; });
+      document.querySelectorAll('div,section,header,aside').forEach(function(el){
+        var t = (el.textContent || '').trim();
+        if (t && t.length < 260 && (t.indexOf('This template was designed') >= 0 || t.indexOf('Download template') >= 0 || t.indexOf('Request customization') >= 0)) el.style.display = 'none';
+      });
+      if (!document.getElementById('ai-about-contact')) {
+        var sec = document.createElement('section');
+        sec.id = 'ai-about-contact';
+        sec.style.cssText = 'background:#0A192F;color:#E6EAF2;padding:64px 24px;border-top:1px solid rgba(201,169,97,.25);';
+        sec.innerHTML = '<div style="max-width:1000px;margin:0 auto;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));"><div><h2 style="color:#fff;margin:0 0 12px;">About AI Act Advisory</h2><p style="color:#C7D0E0;line-height:1.8;margin:0;">Independent EU AI Act compliance advisory for European SMEs. Every free check combines a human analyst and AI-assisted inventory. Fixed-fee Gap Assessment €3,000, implementation from €12,000, retainer €1,500–€3,000/month. NDA available before detailed review.</p></div><div><h2 style="color:#fff;margin:0 0 12px;">Contact</h2><p style="color:#C7D0E0;line-height:2;margin:0;"><a style="color:#C9A961;" href="mailto:info@normaaigov.com">info@normaaigov.com</a><br><a style="color:#C9A961;" href="mailto:contact@normaaigov.com">contact@normaaigov.com</a><br><a style="color:#C9A961;" href="mailto:support@normaaigov.com">support@normaaigov.com</a><br><a style="color:#C9A961;" href="mailto:billing@normaaigov.com">billing@normaaigov.com</a><br><a style="color:#C9A961;" href="mailto:admin@normaaigov.com">admin@normaaigov.com</a></p><p style="margin:12px 0 0;"><a href="/free-check.html" style="display:inline-block;background:#C9A961;color:#0A192F;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;">Start Free Check</a></p></div></div>';
+        var f = document.querySelector('footer');
+        if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else document.body.appendChild(sec);
+      }
+      if (!document.getElementById('ai-pay-buttons')) {
+        var hs = Array.from(document.querySelectorAll('h1,h2,h3'));
+        var h = hs.find(function(x){ return (x.textContent || '').trim() === 'Plans & Pricing'; });
+        if (h) {
+          var sec2 = h.closest('section') || h.parentElement.parentElement;
+          var bar = document.createElement('div');
+          bar.id = 'ai-pay-buttons';
+          bar.style.cssText = 'max-width:1100px;margin:24px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;';
+          function mk(label, plan){ var a=document.createElement('a'); a.textContent=label; a.setAttribute('data-plan',plan); a.href=PAY_LINKS[plan]||'#'; a.style.cssText='background:#C9A961;color:#0A192F;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;'; return a; }
+          bar.appendChild(mk('Pay €3,000 Gap Assessment','gap'));
+          bar.appendChild(mk('Pay Implementation (from €12,000)','implementation'));
+          bar.appendChild(mk('Pay Monthly Retainer','retainer'));
+          sec2.appendChild(bar);
+        }
+      }
+    } catch(e) { console.error('AI-ACT-FIX3', e); }
+  }, 700);
+});
+</script>
+
+<!-- AI-ACT-NAV-LINKS -->
+<script is:inline>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var nav = document.querySelector('nav');
+    if (nav && !document.getElementById('ai-act-nav-extra')) {
+      var ul = nav.querySelector('ul');
+      if (ul) {
+        var items = [
+          { label: 'How it works', href: '/how-it-works.html' },
+          { label: 'Who we serve', href: '/who-we-serve.html' },
+          { label: 'About', href: '/about.html' },
+          { label: 'DPA', href: '/dpa.html' }
+        ];
+        items.forEach(function(it){
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.textContent = it.label;
+          a.href = it.href;
+          a.style.cssText = 'color:#E6EAF2;text-decoration:none;padding:0 8px;';
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        var holder = document.createElement('span');
+        holder.id = 'ai-act-nav-extra';
+        holder.style.display = 'none';
+        nav.appendChild(holder);
+      }
+    }
+    var footer = document.querySelector('footer');
+    if (footer && !document.getElementById('ai-act-footer-links')) {
+      var div = document.createElement('div');
+      div.id = 'ai-act-footer-links';
+      div.style.cssText = 'margin-top:16px;font-size:13px;color:#A8B4C9;';
+      div.innerHTML = '<a href="/how-it-works.html" style="color:#C9A961;margin-right:12px;">How it works</a> <a href="/who-we-serve.html" style="color:#C9A961;margin-right:12px;">Who we serve</a> <a href="/about.html" style="color:#C9A961;margin-right:12px;">About</a> <a href="/dpa.html" style="color:#C9A961;">DPA</a>';
+      footer.appendChild(div);
+    }
+  }, 900);
+});
+</script>
+
+<!-- AI-ACT-EXTRA-SECTIONS -->
+<section id="how-it-works" style="background:#0A192F;color:#E6EAF2;padding:64px 24px;border-top:1px solid rgba(201,169,97,.25);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 style="color:#fff;font-size:32px;margin:0 0 32px;text-align:center;">How it works</h2>
+    <div style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <div style="border:1px solid rgba(201,169,97,.35);border-radius:16px;padding:24px;background:#0D1F3C;">
+        <div style="color:#C9A961;font-size:28px;font-weight:800;margin-bottom:8px;">01</div>
+        <h3 style="color:#fff;margin:0 0 8px;">Free AI Act Check</h3>
+        <p style="color:#C7D0E0;line-height:1.7;margin:0;">Answer 5 yes/no questions. No account, no sales call required. Takes about 3 minutes.</p>
+      </div>
+      <div style="border:1px solid rgba(201,169,97,.35);border-radius:16px;padding:24px;background:#0D1F3C;">
+        <div style="color:#C9A961;font-size:28px;font-weight:800;margin-bottom:8px;">02</div>
+        <h3 style="color:#fff;margin:0 0 8px;">Human + AI review</h3>
+        <p style="color:#C7D0E0;line-height:1.7;margin:0;">A human analyst and AI tool review your answers and send a written preliminary report at no cost. NDA available.</p>
+      </div>
+      <div style="border:1px solid rgba(201,169,97,.35);border-radius:16px;padding:24px;background:#0D1F3C;">
+        <div style="color:#C9A961;font-size:28px;font-weight:800;margin-bottom:8px;">03</div>
+        <h3 style="color:#fff;margin:0 0 8px;">Gap Assessment & Roadmap</h3>
+        <p style="color:#C7D0E0;line-height:1.7;margin:0;">If material gaps appear, we deliver a fixed-fee €3,000 Gap Assessment in 2–3 weeks: inventory, risk classification, roadmap, briefing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="why-us" style="background:#0D1F3C;color:#E6EAF2;padding:64px 24px;">
+  <div style="max-width:1100px;margin:0 auto;display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;">
+    <div>
+      <h2 style="color:#fff;font-size:32px;margin:0 0 12px;">Why teams choose us</h2>
+      <ul style="color:#C7D0E0;line-height:2;margin:0;padding-left:20px;">
+        <li>Human + AI review on every free check</li>
+        <li>Fixed fee, 2–3 weeks delivery</li>
+        <li>Article 50 transparency & Annex III readiness</li>
+        <li>ISO 42001-aligned methodology</li>
+        <li>NDA and DPA available before detailed review</li>
+        <li>English primary; DE, FR, ES, AR (RTL) on request</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="color:#fff;font-size:32px;margin:0 0 12px;">Who we serve</h2>
+      <ul style="color:#C7D0E0;line-height:2;margin:0;padding-left:20px;">
+        <li>SMEs using AI tools (ChatGPT, Copilot, CRM, ERP)</li>
+        <li>Regulated sectors: healthcare, finance, legal, HR</li>
+        <li>Suppliers to large companies requiring AI documentation</li>
+        <li>Teams without an internal compliance function</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</body>
+</html>

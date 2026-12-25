@@ -20,3 +20,174 @@
 [data-theme="nova"] .ui-type-cta-label {
   font-family: var(--font-heading) !important;
 }
+
+:root {
+  --color-background: #0A192F;
+  --color-on-background: #E6EAF2;
+  --color-surface: #0A192F;
+  --color-surface-dim: #060F1F;
+  --color-surface-bright: #16294A;
+  --color-surface-container-lowest: #0A192F;
+  --color-surface-container-low: #0D1F3C;
+  --color-surface-container: #16294A;
+  --color-surface-container-high: #1F3860;
+  --color-surface-container-highest: #2A4A7A;
+  --color-on-surface: #E6EAF2;
+  --color-on-surface-variant: #A8B4C9;
+  --color-outline: #4A5A7A;
+  --color-outline-variant: #2A3A5A;
+  --color-surface-tint: #C9A961;
+  --color-primary: #C9A961;
+  --color-on-primary: #0A192F;
+  --color-primary-container: #16294A;
+  --color-on-primary-container: #E6EAF2;
+  --color-secondary: #A8B4C9;
+  --color-on-secondary: #0A192F;
+  --color-secondary-container: #16294A;
+  --color-on-secondary-container: #E6EAF2;
+  --color-tertiary: #C9A961;
+  --color-on-tertiary: #0A192F;
+  --color-accent: #C9A961;
+  --color-brand-primary: #0A192F;
+  --color-brand-accent: #C9A961;
+  --color-brand-dark: #0A192F;
+  --color-brand-light: #E6EAF2;
+  --color-brand-cream: #16294A;
+  --ui-bg-base: #0A192F;
+  --ui-bg-page: #0A192F;
+  --ui-bg-surface: #16294A;
+  --ui-text-on-light: #E6EAF2;
+  --ui-text-on-light-subtle: rgba(230, 234, 242, 0.64);
+  --ui-text-on-dark: #E6EAF2;
+  --ui-text-on-dark-subtle: rgba(230, 234, 242, 0.68);
+}
+
+/* --- AI Act Advisory: readability & cleanup --- */
+a[href*="webscale.pl"],
+a[href*="github.com/Wiktorkulas51"],
+a[href*="template-t001-nova"] {
+  display: none !important;
+}
+
+[data-theme="nova"] section {
+  background-color: #0A192F !important;
+}
+
+[data-theme="nova"] details,
+[data-theme="nova"] summary,
+[data-theme="nova"] blockquote,
+[data-theme="nova"] article,
+[data-theme="nova"] [class*="testimonial"],
+[data-theme="nova"] [class*="review"],
+[data-theme="nova"] [class*="bg-blue"],
+[data-theme="nova"] [class*="bg-sky"],
+[data-theme="nova"] [class*="bg-indigo"] {
+  background-color: #0D1F3C !important;
+  color: #E6EAF2 !important;
+  border-color: rgba(201, 169, 97, 0.38) !important;
+}
+
+[data-theme="nova"] details *,
+[data-theme="nova"] summary *,
+[data-theme="nova"] blockquote *,
+[data-theme="nova"] article * {
+  color: #E6EAF2 !important;
+}
+
+[data-theme="nova"] h1,
+[data-theme="nova"] h2,
+[data-theme="nova"] h3,
+[data-theme="nova"] h4,
+[data-theme="nova"] h5,
+[data-theme="nova"] .text-primary,
+[data-theme="nova"] [class*="text-neutral-9"],
+[data-theme="nova"] [class*="text-gray-9"],
+[data-theme="nova"] [class*="text-slate-9"] {
+  color: #FFFFFF !important;
+}
+
+[data-theme="nova"] .text-accent,
+[data-theme="nova"] a[href*="mailto"] {
+  color: #C9A961 !important;
+}
+
+a[href*="webscale.pl"],
+a[href*="github.com/Wiktorkulas51"],
+a[href*="template-t001-nova"] { display: none !important; }
+
+body { background: #0A192F; }
+
+/* AI-ACT-FINAL */
+a[href*="webscale.pl"], a[href*="template-t001-nova"], a[href*="github.com/Wiktorkulas51"] { display: none !important; }
+img[src*="ai-act-hero"] { object-fit: contain !important; background: transparent !important; }
+img[src*="ai-act-placeholder"] { object-fit: contain !important; }
+[data-theme="nova"] [class*="cta"] { background-image: url('/assets/images/ai-act-cta.svg') !important; background-size: cover !important; background-position: center !important; }
+
+/* AI-ACT-FIX3 */
+[data-theme="nova"] h2 { line-height: 1.1 !important; }
+[data-theme="nova"] section { scroll-margin-top: 90px; }
+img[src*="ai-act-hero"] { object-fit: contain !important; }
+img[src*="ai-act-placeholder"] { object-fit: contain !important; }
+[data-theme="nova"] [class*="cta"] { background-image: url('/assets/images/ai-act-cta.svg') !important; background-size: cover !important; background-position: center !important; }
+
+/* AI-ACT-FINAL */
+[data-theme="nova"] .cta-button:empty::before,
+[data-theme="nova"] a[href="#"]:empty::before {
+  content: "Start Free Check";
+  display: inline-block;
+  background: #C9A961;
+  color: #0A192F;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+[data-theme="nova"] a[href="/free-check.html"]:empty::before {
+  content: "Start Free Check";
+}
+
+/* AI-ACT-NO-MOTION-2 */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  animation-duration: 0s !important;
+  transition: none !important;
+  transition-duration: 0s !important;
+}
+footer, footer *, details, summary, details *, .faq-item, .faq-item * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* AI-ACT-TRUSTBAR-STATIC */
+[data-theme="nova"] [class*="marquee"],
+[data-theme="nova"] [class*="animate-scroll"],
+[data-theme="nova"] [class*="trust"] > div,
+[data-theme="nova"] [class*="trust"] ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 20px 32px !important;
+  animation: none !important;
+  transform: none !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 8px 16px !important;
+}
+[data-theme="nova"] [class*="trust"] > div > *,
+[data-theme="nova"] [class*="marquee"] > * {
+  flex: 0 0 auto !important;
+}
+
+/* AI-ACT-MOTION-FIX */
+[data-motion],
+[data-motion] * {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
